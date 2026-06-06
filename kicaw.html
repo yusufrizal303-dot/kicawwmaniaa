@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kicau Mania Web Version! 🐱</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #121212;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            text-align: center;
+            text-shadow: 0px 4px 10px rgba(0,255,0,0.5);
+        }
+        p {
+            margin-top: 0;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .container {
+            position: relative;
+            width: 640px;
+            height: 480px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* Efek Cermin */
+        }
+        /* Gambar Kucing Pop-up */
+        #kucing {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            border: 4px solid #00ff00;
+            box-shadow: 0 5px 15px rgba(0,255,0,0.4);
+            display: none; /* Sembunyi dulu */
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        /* Tulisan Efek Suara */
+        #suara-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 2px 2px 4px #000;
+            display: none;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 5px 20px;
+            border-radius: 20px;
+        }
+        /* Tombol Pemicu Pengganti Tangan */
+        .btn-kicau {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #00ff00;
+            color: black;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,255,0,0.3);
+            transition: 0.2s;
+        }
+        .btn-kicau:active {
+            transform: scale(0.95);
+        }
+        @keyframes pop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐦 KICAU MANIA TECH (WEB VER) 🐦</h1>
+    <p>Tahan tombol di bawah buat mensimulasikan jentikan jari "Cetrekan" pas di depan kamera!</p>
+
+    <div class="container">
+        <!-- Kamera Video -->
+        <video id="webcam" autoplay playsinline></video>
+        <!-- Gambar Kucing Otomatis dari Internet -->
+        <img id="kucing" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?fm=jpg&w=400&fit=max" alt="Kucing Lucu">
+        <!-- Teks Efek -->
+        <div id="suara-text">Cetrekk.. Psssttt! 🐱</div>
+    </div>
+
+    <!-- Karena deteksi jari di web murni butuh coding ribet, tombol interaktif ini jadi solusinya biar langsung seru! -->
+    <button class="btn-kicau" id="tombolCetrek" mousedown="mulaiKicau()" mouseup="stopKicau()">👉 CETREK JARI DISINI 👈</button>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const kucing = document.getElementById('kucing');
+        const teks = document.getElementById('suara-text');
+        const tombol = document.getElementById('tombolCetrek');
+
+        // Mengaktifkan Kamera Laptop/HP
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(stream) {
+                video.srcObject = stream;
+            })
+            .catch(function(error) {
+                alert("Waduh, kamera gak diijinin atau gak ketemu nih!");
+            });
+        }
+
+        // Fungsi Memunculkan Kucing (Simulasi Cetrekan)
+        function pancingKucing() {
+            kucing.style.display = 'block';
+            teks.style.display = 'block';
+        }
+
+        function sembunyikanKucing() {
+            kucing.style.display = 'none';
+            teks.style.display = 'none';
+        }
+
+        // Event saat tombol ditekan (Untuk Laptop & HP)
+        tombol.addEventListener('mousedown', pancingKucing);
+        tombol.addEventListener('mouseup', sembunyikanKucing);
+        
+        // Support Layar Sentuh HP
+        tombol.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            pancingKucing();
+        });
+        tombol.addEventListener('touchend', sembunyikanKucing);
+    </script>
+</body>
+</html>
